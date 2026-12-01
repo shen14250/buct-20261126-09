@@ -10,6 +10,11 @@
     "item": "“in a careful and systematic manner” 等修饰",
     "reason": "冗余修饰，删除不影响复现"
   },
+  "verification_example": {
+    "check": "字数达标",
+    "status": "pass",
+    "note": "压缩词数 297，小于等于 300"
+  },
   "result_fields": {
     "case_id": "<from /input/case.json>",
     "status": "success | partial | failed",
@@ -18,6 +23,7 @@
     "key_parameters": [{"parameter": "", "value": "", "unit": "", "retained": true}],
     "word_count": {"original": 0, "compressed": 0},
     "removed": [{"item": "", "reason": ""}],
+    "verification": [{"check": "", "status": "pass|fail", "note": ""}],
     "sources": [],
     "uncertainty": [],
     "change_log": []
