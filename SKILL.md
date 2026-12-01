@@ -48,6 +48,8 @@ description: "Compress an experimental methods section to at most 300 words whil
 
 ### 第 7 步 输出结构化结果
 
+status 由校验结果决定，不由乐观决定：关键参数全保留且压缩词数 300 词以内时为 success；关键参数有缺失或超限未达标时为 partial；找不到方法段原文时为 failed。
+
 写 /app/output/result.json，必须是合法 JSON，必含：
 
 - case_id、status（success/partial/failed）、output_contract 中每个字段。
@@ -55,11 +57,12 @@ description: "Compress an experimental methods section to at most 300 words whil
 - key_parameters：保留参数核对表（parameter、value、unit、retained）。
 - word_count：原始词数与压缩词数（original、compressed）。
 - removed：删除内容说明（item、reason）。
+- verification：实际执行的检查逐条记录（check、status：pass/fail、note）。
 - sources（实际材料路径）、uncertainty、change_log。
 
 ## 自检清单
 
-核对：浓度、温度、时长、仪器、统计方法是否全保留且数值/单位/精度一致；字数是否 300 词以内；是否只删冗余没删步骤与条件；压缩稿是否仍可复现；删除清单与字数是否有据；result.json 是否合法 JSON 且含 output_contract 全字段与 case_id。
+核对并逐条写入 result.json 的 verification：浓度、温度、时长、仪器、统计方法是否全保留且数值/单位/精度一致；字数是否 300 词以内；是否只删冗余没删步骤与条件；压缩稿是否仍可复现；删除清单与字数是否有据；result.json 是否合法 JSON 且含 output_contract 全字段与 case_id；status 是否与校验结果一致。
 
 ## 异常处理
 
