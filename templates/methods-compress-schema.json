@@ -1,0 +1,25 @@
+{
+  "_note": "字段字典、参数核对表与删除清单模板（示例不冒充正式案例结果）。result.json 按此结构产出。",
+  "key_parameter_example": {
+    "parameter": "annealing_temperature",
+    "value": "55",
+    "unit": "degC",
+    "retained": true
+  },
+  "removed_example": {
+    "item": "“in a careful and systematic manner” 等修饰",
+    "reason": "冗余修饰，删除不影响复现"
+  },
+  "result_fields": {
+    "case_id": "<from /input/case.json>",
+    "status": "success | partial | failed",
+    "output_contract": {},
+    "methods_compressed": "<压缩后的方法段正文>",
+    "key_parameters": [{"parameter": "", "value": "", "unit": "", "retained": true}],
+    "word_count": {"original": 0, "compressed": 0},
+    "removed": [{"item": "", "reason": ""}],
+    "sources": [],
+    "uncertainty": [],
+    "change_log": []
+  }
+}
